@@ -1,0 +1,2759 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"    >
+
+    <meta
+        name="theme-color"
+        content="#285943"    >
+
+    <meta
+        name="description"
+        content="Calendário Biodinâmico 2026 a 2030"
+    >
+
+    <title>Calendário Biodinâmico</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green-dark: #183d2b;
+            --green: #285943;
+            --green-light: #e8f3eb;
+
+            --background: #f3f7f4;
+            --white: #ffffff;
+
+            --text: #26332b;
+            --muted: #718078;
+
+            --border: #dbe5de;
+
+            --root: #9b59b6;
+            --leaf: #2e8b57;
+            --flower: #e67e22;
+            --fruit: #c0392b;
+
+            --shadow:
+                0 15px 45px rgba(27, 69, 44, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef6ef,
+                    #f9fbf9
+                );
+
+            color: var(--text);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        #loginScreen {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .login-card {
+            width: min(430px, 100%);
+
+            background: var(--white);
+
+            border-radius: 24px;
+
+            padding: 38px;
+
+            box-shadow: var(--shadow);
+
+            border: 1px solid var(--border);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 20px;
+
+            border-radius: 18px;
+
+            background: var(--green);
+
+            color: white;
+
+            font-size: 30px;
+        }
+
+        .login-card h1 {
+            text-align: center;
+
+            color: var(--green-dark);
+
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: .92rem;
+
+            line-height: 1.5;
+
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: .85rem;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 45px 0 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #fbfdfb;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--green);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(40, 89, 67, .10);
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 12px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 1.1rem;
+
+            color: var(--muted);
+        }
+
+        .login-button {
+            width: 100%;
+
+            height: 50px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background: var(--green);
+
+            color: white;
+
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+        .login-button:hover {
+            background: var(--green-dark);
+
+            transform: translateY(-1px);
+        }
+
+        .login-error {
+            display: none;
+
+            margin-top: 14px;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            background: #fff0f0;
+
+            color: #a93232;
+
+            font-size: .82rem;
+
+            text-align: center;
+        }
+
+        .login-info {
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid var(--border);
+
+            text-align: center;
+
+            font-size: .72rem;
+
+            color: var(--muted);
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           APLICAÇÃO
+        ===================================================== */
+
+        #app {
+            display: none;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background:
+                rgba(255,255,255,.94);
+
+            backdrop-filter:
+                blur(12px);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .navbar-inner {
+            width: min(1400px, 94%);
+
+            min-height: 70px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: 900;
+
+            color: var(--green-dark);
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: var(--green);
+
+            color: white;
+
+            border-radius: 11px;
+        }
+
+        .user-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .user-email {
+            color: var(--muted);
+
+            font-size: .82rem;
+        }
+
+        .logout-button {
+            border:
+                1px solid var(--border);
+
+            background: white;
+
+            color: var(--text);
+
+            border-radius: 9px;
+
+            padding: 8px 12px;
+
+            font-weight: 700;
+        }
+
+        .logout-button:hover {
+            background: #f5f7f5;
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+            width: min(1400px, 94%);
+
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            margin-top: 25px;
+
+            background: var(--green);
+
+            color: white;
+
+            border-radius: 22px;
+
+            padding: clamp(25px, 5vw, 40px);
+
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size:
+                clamp(1.6rem, 4vw, 2.7rem);
+
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            max-width: 800px;
+
+            line-height: 1.6;
+
+            opacity: .9;
+        }
+
+
+        /* =====================================================
+           CONTROLES
+        ===================================================== */
+
+        .controls {
+            margin-top: 25px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(150px, 220px)
+                minmax(170px, 250px)
+                1fr;
+
+            gap: 14px;
+
+            align-items: end;
+        }
+
+        .control label {
+            display: block;
+
+            font-size: .78rem;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+
+            opacity: .9;
+        }
+
+        .control select,
+        .control button {
+            width: 100%;
+
+            height: 46px;
+
+            border-radius: 10px;
+
+            padding: 0 13px;
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            color: var(--text);
+        }
+
+        .control button {
+            background: var(--green-dark);
+
+            color: white;
+
+            border-color: transparent;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           PAINEL
+        ===================================================== */
+
+        .panel {
+            margin: 25px 0;
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: clamp(14px, 3vw, 25px);
+
+            box-shadow: var(--shadow);
+        }
+
+        .month-title {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .month-title h2 {
+            font-size:
+                clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .month-title span {
+            color: var(--muted);
+
+            font-size: .85rem;
+        }
+
+
+        /* =====================================================
+           LEGENDA
+        ===================================================== */
+
+        .legend {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-bottom: 18px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: #f7f9f7;
+
+            border-radius: 50px;
+
+            padding: 7px 11px;
+
+            font-size: .78rem;
+
+            font-weight: 700;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+        }
+
+        .root-dot {
+            background: var(--root);
+        }
+
+        .leaf-dot {
+            background: var(--leaf);
+        }
+
+        .flower-dot {
+            background: var(--flower);
+        }
+
+        .fruit-dot {
+            background: var(--fruit);
+        }
+
+
+        /* =====================================================
+           CALENDÁRIO
+        ===================================================== */
+
+        .calendar {
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, minmax(0, 1fr));
+
+            gap: 6px;
+        }
+
+        .weekday {
+            text-align: center;
+
+            padding: 10px 3px;
+
+            color: var(--muted);
+
+            font-size: .75rem;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .day {
+            min-height: 145px;
+
+            padding: 10px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 11px;
+
+            background: white;
+
+            transition: .15s;
+
+            overflow: hidden;
+        }
+
+        .day:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px rgba(0,0,0,.07);
+        }
+
+        .day.empty {
+            border-color: transparent;
+
+            background: #fafcfb;
+        }
+
+        .day.sunday {
+            background: #fff7f7;
+        }
+
+        .day.today {
+            outline:
+                3px solid #f1c40f;
+
+            outline-offset: -3px;
+        }
+
+        .day-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 7px;
+        }
+
+        .day-number {
+            font-size: 1.1rem;
+
+            font-weight: 900;
+        }
+
+        .lunar-symbol {
+            font-size: 1.2rem;
+        }
+
+        .phase {
+            font-size: .68rem;
+
+            color: var(--muted);
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            margin-bottom: 8px;
+        }
+
+        .category {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            color: white;
+
+            font-size: .67rem;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        .category.root {
+            background: var(--root);
+        }
+
+        .category.leaf {
+            background: var(--leaf);
+        }
+
+        .category.flower {
+            background: var(--flower);
+        }
+
+        .category.fruit {
+            background: var(--fruit);
+        }
+
+        .description {
+            font-size: .68rem;
+
+            color: var(--muted);
+
+            line-height: 1.35;
+        }
+
+        .moon-info {
+            margin-top: 8px;
+
+            color: var(--muted);
+
+            font-size: .65rem;
+        }
+
+
+        /* =====================================================
+           ANOTAÇÕES DIÁRIAS
+        ===================================================== */
+
+        .day {
+            cursor: pointer;
+        }
+
+        .day.selected {
+            border: 2px solid var(--green);
+            background: #f0f8f2;
+        }
+
+        .note-indicator {
+            display: block;
+            margin-top: 7px;
+            color: var(--green-dark);
+            font-size: .68rem;
+            font-weight: 800;
+        }
+
+        .notes-panel {
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fbfdfb;
+        }
+
+        .notes-panel h3 {
+            margin-bottom: 6px;
+            color: var(--green-dark);
+        }
+
+        .notes-help {
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: .85rem;
+            line-height: 1.5;
+        }
+
+        #dailyNote {
+            display: block;
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            resize: vertical;
+            font: inherit;
+            line-height: 1.5;
+            background: white;
+            color: var(--text);
+        }
+
+        #dailyNote:focus {
+            outline: 2px solid rgba(40, 89, 67, .2);
+            border-color: var(--green);
+        }
+
+        .notes-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .notes-actions button {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 9px;
+            font-weight: 800;
+        }
+
+        #saveNoteButton {
+            background: var(--green);
+            color: white;
+        }
+
+        #deleteNoteButton {
+            background: #fbeeee;
+            color: #a93232;
+        }
+
+        #noteStatus {
+            margin-top: 10px;
+            min-height: 1.2em;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        @media (max-width: 650px) {
+            .note-indicator {
+                font-size: .55rem;
+            }
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: .75rem;
+
+            line-height: 1.6;
+
+            padding: 10px 0 35px;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .controls {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .controls .control:last-child {
+                grid-column:
+                    1 / -1;
+            }
+
+            .day {
+                min-height: 125px;
+            }
+
+        }
+
+
+        /* =====================================================
+           CELULAR
+        ===================================================== */
+
+        @media (max-width: 650px) {
+
+            .navbar-inner {
+                min-height: 62px;
+            }
+
+            .brand-text {
+                display: none;
+            }
+
+            .user-email {
+                display: none;
+            }
+
+            .hero {
+                border-radius: 15px;
+
+                margin-top: 14px;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .controls .control:last-child {
+                grid-column: auto;
+            }
+
+            .calendar {
+                gap: 3px;
+            }
+
+            .weekday {
+                font-size: .58rem;
+
+                padding: 7px 0;
+            }
+
+            .day {
+                min-height: 112px;
+
+                padding: 6px;
+
+                border-radius: 7px;
+            }
+
+            .day-number {
+                font-size: .9rem;
+            }
+
+            .lunar-symbol {
+                font-size: .9rem;
+            }
+
+            .phase {
+                font-size: .57rem;
+            }
+
+            .category {
+                font-size: .55rem;
+
+                padding: 4px 5px;
+            }
+
+            .description {
+                display: none;
+            }
+
+            .moon-info {
+                font-size: .55rem;
+            }
+
+            .login-card {
+                padding: 27px 21px;
+
+                border-radius: 18px;
+            }
+        }
+
+
+        /* =====================================================
+           CELULARES PEQUENOS
+        ===================================================== */
+
+        @media (max-width: 390px) {
+
+            .day {
+                min-height: 88px;
+
+                padding: 4px;
+            }
+
+            .category {
+                max-width: 100%;
+
+                white-space: nowrap;
+
+                overflow: hidden;
+
+                text-overflow: ellipsis;
+            }
+
+            .moon-info {
+                display: none;
+            }
+        }
+
+
+        /* =====================================================
+           IMPRESSÃO
+        ===================================================== */
+
+        @media print {
+
+            .navbar,
+            .controls,
+            footer {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .hero {
+                color: black;
+
+                background: white;
+
+                box-shadow: none;
+
+                border: 1px solid #ddd;
+            }
+
+            .panel {
+                box-shadow: none;
+            }
+
+            .day {
+                break-inside: avoid;
+            }
+        }
+
+
+        /* =====================================================
+           RECOMENDAÇÕES AGRÍCOLAS POR DATA E REGIÃO
+        ===================================================== */
+        .recommendations-panel {
+            margin: 25px 0;
+            padding: clamp(16px, 3vw, 26px);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+        .recommendations-panel h2 { color: var(--green-dark); margin-bottom: 8px; }
+        .recommendations-intro { color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+        .recommendation-controls {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(180px, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .recommendation-controls label { display:block; font-weight:800; font-size:.85rem; margin-bottom:7px; }
+        .recommendation-controls select {
+            width:100%; min-height:45px; padding:9px 12px;
+            border:1px solid var(--border); border-radius:10px; background:white; color:var(--text);
+        }
+        .recommendation-date {
+            padding:12px 14px; margin-bottom:16px; border-radius:10px;
+            background:var(--green-light); color:var(--green-dark); font-weight:800;
+        }
+        .recommendation-grid {
+            display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px;
+        }
+        .recommendation-card {
+            padding:16px; border:1px solid var(--border); border-radius:13px; background:#fbfdfb;
+        }
+        .recommendation-card h3 { color:var(--green-dark); font-size:1rem; margin-bottom:9px; }
+        .recommendation-card p, .recommendation-card li { color:var(--text); font-size:.88rem; line-height:1.55; }
+        .recommendation-card ul { padding-left:19px; }
+        .recommendation-note {
+            margin-top:15px; padding:13px 15px; border-left:4px solid #d6a23b;
+            background:#fff9e9; color:#66532b; border-radius:7px; font-size:.82rem; line-height:1.55;
+        }
+        @media (max-width:750px) {
+            .recommendation-grid { grid-template-columns:1fr; }
+        }
+        @media (max-width:550px) {
+            .recommendation-controls { grid-template-columns:1fr; }
+        }
+        @media print {
+            .recommendation-controls { display:none; }
+            .recommendations-panel { break-inside:avoid; box-shadow:none; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- ========================================================
+     LOGIN
+========================================================= -->
+
+<section id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="logo">
+            🌱
+        </div>
+
+        <h1>
+            Calendário Biodinâmico
+        </h1>
+
+        <p class="login-subtitle">
+            Entre para acessar seu calendário biodinâmico
+            de 2026 a 2030.
+        </p>
+
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="email">
+                    E-mail
+                </label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="seu@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Senha
+                </label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        minlength="6"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Mostrar senha"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+                Entrar
+            </button>
+
+
+            <div
+                id="loginError"
+                class="login-error"
+            >
+                E-mail ou senha inválidos.
+            </div>
+
+        </form>
+
+
+        <div class="login-info">
+            Sistema demonstrativo.
+            Para autenticação real e segura,
+            conecte este formulário a um servidor
+            ou serviço de autenticação.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     APLICAÇÃO
+========================================================= -->
+
+<div id="app">
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🌱
+                </div>
+
+                <span class="brand-text">
+                    Calendário Biodinâmico
+                </span>
+
+            </div>
+
+
+            <div class="user-area">
+
+                <span
+                    id="loggedUser"
+                    class="user-email"
+                ></span>
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Sair
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>
+                Calendário Biodinâmico
+            </h1>
+
+            <p>
+                Consulte os ritmos lunares e a classificação
+                biodinâmica de cada dia entre 2026 e 2030.
+            </p>
+
+
+            <div class="controls">
+
+                <div class="control">
+
+                    <label for="year">
+                        Ano
+                    </label>
+
+                    <select id="year">
+
+                        <option value="2026">
+                            2026
+                        </option>
+
+                        <option value="2027">
+                            2027
+                        </option>
+
+                        <option value="2028">
+                            2028
+                        </option>
+
+                        <option value="2029">
+                            2029
+                        </option>
+
+                        <option value="2030">
+                            2030
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="control">
+
+                    <label for="month">
+                        Mês
+                    </label>
+
+                    <select id="month">
+
+                        <option value="0">
+                            Janeiro
+                        </option>
+
+                        <option value="1">
+                            Fevereiro
+                        </option>
+
+                        <option value="2">
+                            Março
+                        </option>
+
+                        <option value="3">
+                            Abril
+                        </option>
+
+                        <option value="4">
+                            Maio
+                        </option>
+
+                        <option value="5">
+                            Junho
+                        </option>
+
+                        <option value="6">
+                            Julho
+                        </option>
+
+                        <option value="7">
+                            Agosto
+                        </option>
+
+                        <option value="8">
+                            Setembro
+                        </option>
+
+                        <option value="9">
+                            Outubro
+                        </option>
+
+                        <option value="10">
+                            Novembro
+                        </option>
+
+                        <option value="11">
+                            Dezembro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="control">
+
+                    <button id="todayButton">
+                        📅 Mês atual
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDÁRIO -->
+
+        <section class="panel">
+
+            <div class="month-title">
+
+                <h2 id="monthTitle">
+                    Janeiro de 2026
+                </h2>
+
+                <span id="daysCount">
+                    31 dias
+                </span>
+
+            </div>
+
+
+            <div class="legend">
+
+                <div class="legend-item">
+
+                    <span
+                        class="dot root-dot"
+                    ></span>
+
+                    🌱 Raiz
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span
+                        class="dot leaf-dot"
+                    ></span>
+
+                    🍃 Folha
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span
+                        class="dot flower-dot"
+                    ></span>
+
+                    🌸 Flor
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span
+                        class="dot fruit-dot"
+                    ></span>
+
+                    🍎 Fruto / Semente
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="calendar"
+                class="calendar"
+            ></div>
+
+            <section class="notes-panel" aria-labelledby="notesTitle">
+                <h3 id="notesTitle">Anotação do dia</h3>
+                <p class="notes-help" id="selectedDateLabel">
+                    Selecione um dia no calendário para escrever uma anotação.
+                </p>
+
+                <textarea
+                    id="dailyNote"
+                    placeholder="Escreva aqui seus comentários, atividades ou lembretes para este dia..."
+                    disabled
+                ></textarea>
+
+                <div class="notes-actions">
+                    <button type="button" id="saveNoteButton" disabled>
+                        Salvar anotação
+                    </button>
+                    <button type="button" id="deleteNoteButton" disabled>
+                        Apagar anotação
+                    </button>
+                </div>
+
+                <p id="noteStatus" role="status" aria-live="polite"></p>
+            </section>
+
+        </section>
+
+
+
+        <!-- RECOMENDAÇÕES AGRÍCOLAS -->
+        <section class="recommendations-panel" aria-labelledby="recommendationsTitle">
+            <h2 id="recommendationsTitle">🌿 Recomendações de plantio, poda e manejo</h2>
+            <p class="recommendations-intro">
+                Orientações gerais ajustadas à data selecionada no calendário e à região brasileira.
+                Selecione uma região para visualizar sugestões sazonais.
+            </p>
+            <div class="recommendation-controls">
+                <div>
+                    <label for="regionSelect">Região do Brasil</label>
+                    <select id="regionSelect">
+                        <option value="Norte">Norte</option>
+                        <option value="Nordeste">Nordeste</option>
+                        <option value="Centro-Oeste">Centro-Oeste</option>
+                        <option value="Sudeste">Sudeste</option>
+                        <option value="Sul" selected>Sul</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="recommendationDate">Data de referência</label>
+                    <input id="recommendationDate" type="text" readonly
+                           style="width:100%;min-height:45px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#f7faf7;color:var(--text);">
+                </div>
+            </div>
+            <div class="recommendation-date" id="recommendationHeading" aria-live="polite">
+                Selecione um dia no calendário para consultar as recomendações.
+            </div>
+            <div class="recommendation-grid" id="recommendationResults"></div>
+            <div class="recommendation-note" id="recommendationCaution">
+                As sugestões são sazonais e gerais. Antes de executar, considere chuva recente e prevista,
+                tipo de solo, altitude, variedade cultivada, disponibilidade de água e orientação técnica local.
+            </div>
+        </section>
+
+        <footer>
+
+            Calendário biodinâmico para fins informativos.
+            A classificação matemática é uma aproximação
+            e não substitui uma publicação oficial.
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==========================================================
+   LOGIN
+========================================================== */
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const app =
+    document.getElementById("app");
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const loginError =
+    document.getElementById("loginError");
+
+const loggedUser =
+    document.getElementById("loggedUser");
+
+const logoutButton =
+    document.getElementById("logoutButton");
+
+const togglePassword =
+    document.getElementById("togglePassword");
+
+const passwordInput =
+    document.getElementById("password");
+
+
+/*
+   Demonstração de autenticação.
+
+   ATENÇÃO:
+
+   Isto NÃO deve ser utilizado como sistema
+   de autenticação de produção.
+
+   Em produção, a validação deve acontecer
+   no servidor.
+*/
+
+const DEMO_EMAIL =
+    "usuario@exemplo.com";
+
+const DEMO_PASSWORD =
+    "123456";
+
+
+loginForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim()
+                .toLowerCase();
+
+        const password =
+            passwordInput.value;
+
+
+        if (
+            email === DEMO_EMAIL &&
+            password === DEMO_PASSWORD
+        ) {
+
+            /*
+               Guarda somente a sessão demonstrativa.
+            */
+
+            sessionStorage.setItem(
+                "biodynamicUser",
+                email
+            );
+
+            showApp(email);
+
+        } else {
+
+            loginError.style.display =
+                "block";
+
+        }
+
+    }
+);
+
+
+/*
+   Mostrar / esconder senha
+*/
+
+togglePassword.addEventListener(
+    "click",
+    function() {
+
+        if (
+            passwordInput.type ===
+            "password"
+        ) {
+
+            passwordInput.type =
+                "text";
+
+            togglePassword.textContent =
+                "🙈";
+
+        } else {
+
+            passwordInput.type =
+                "password";
+
+            togglePassword.textContent =
+                "👁";
+
+        }
+
+    }
+);
+
+
+/*
+   Logout
+*/
+
+logoutButton.addEventListener(
+    "click",
+    function() {
+
+        sessionStorage.removeItem(
+            "biodynamicUser"
+        );
+
+        app.style.display =
+            "none";
+
+        loginScreen.style.display =
+            "flex";
+
+        loginForm.reset();
+
+    }
+);
+
+
+/*
+   Mostrar aplicação
+*/
+
+function showApp(email) {
+
+    loginScreen.style.display =
+        "none";
+
+    app.style.display =
+        "block";
+
+    loggedUser.textContent =
+        email;
+
+    renderCalendar();
+
+}
+
+
+/*
+   Verificar sessão existente
+*/
+
+const existingUser =
+    sessionStorage.getItem(
+        "biodynamicUser"
+    );
+
+if (existingUser) {
+
+    showApp(existingUser);
+
+}
+
+
+/* ==========================================================
+   CALENDÁRIO
+========================================================== */
+
+const months = [
+    "Janeiro",
+    "Fevereiro",
+    "Março",
+    "Abril",
+    "Maio",
+    "Junho",
+    "Julho",
+    "Agosto",
+    "Setembro",
+    "Outubro",
+    "Novembro",
+    "Dezembro"
+];
+
+const weekdays = [
+    "Dom",
+    "Seg",
+    "Ter",
+    "Qua",
+    "Qui",
+    "Sex",
+    "Sáb"
+];
+
+
+const yearSelect =
+    document.getElementById("year");
+
+const monthSelect =
+    document.getElementById("month");
+
+const calendar =
+    document.getElementById("calendar");
+
+const monthTitle =
+    document.getElementById("monthTitle");
+
+const daysCount =
+    document.getElementById("daysCount");
+
+const todayButton =
+    document.getElementById("todayButton");
+
+// Elementos e estado das anotações diárias.
+const dailyNote = document.getElementById("dailyNote");
+const selectedDateLabel = document.getElementById("selectedDateLabel");
+const saveNoteButton = document.getElementById("saveNoteButton");
+const deleteNoteButton = document.getElementById("deleteNoteButton");
+const noteStatus = document.getElementById("noteStatus");
+
+const NOTES_STORAGE_KEY = "biodynamicDailyNotes";
+let selectedDateKey = null;
+let dailyNotes = loadDailyNotes();
+
+function loadDailyNotes() {
+    try {
+        const savedNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+        return savedNotes ? JSON.parse(savedNotes) : {};
+    } catch (error) {
+        console.error("Não foi possível carregar as anotações:", error);
+        return {};
+    }
+}
+
+function saveDailyNotesToStorage() {
+    try {
+        localStorage.setItem(
+            NOTES_STORAGE_KEY,
+            JSON.stringify(dailyNotes)
+        );
+        return true;
+    } catch (error) {
+        console.error("Não foi possível salvar as anotações:", error);
+        noteStatus.textContent =
+            "Não foi possível salvar. Verifique o espaço disponível no navegador.";
+        return false;
+    }
+}
+
+function makeDateKey(year, month, day) {
+    const monthText = String(month + 1).padStart(2, "0");
+    const dayText = String(day).padStart(2, "0");
+    return `${year}-${monthText}-${dayText}`;
+}
+
+function formatDateKey(dateKey) {
+    const [year, month, day] = dateKey.split("-");
+    return `${day}/${month}/${year}`;
+}
+
+function selectCalendarDay(dateKey) {
+    selectedDateKey = dateKey;
+    const note = dailyNotes[dateKey] || "";
+
+    selectedDateLabel.textContent =
+        `Anotação para ${formatDateKey(dateKey)}.`;
+
+    dailyNote.disabled = false;
+    dailyNote.value = note;
+    saveNoteButton.disabled = false;
+    deleteNoteButton.disabled = false;
+    noteStatus.textContent = note
+        ? "Existe uma anotação salva para este dia."
+        : "Nenhuma anotação salva para este dia.";
+    renderRecommendations();
+
+    document.querySelectorAll(".day.selected").forEach(day => {
+        day.classList.remove("selected");
+    });
+
+    const selectedCell = document.querySelector(
+        `.day[data-date="${dateKey}"]`
+    );
+
+    if (selectedCell) {
+        selectedCell.classList.add("selected");
+    }
+}
+
+
+/* ==========================================================
+   JULIAN DAY
+========================================================== */
+
+function julianDay(date) {
+
+    let year =
+        date.getUTCFullYear();
+
+    let month =
+        date.getUTCMonth() + 1;
+
+    const day =
+        date.getUTCDate() +
+        (
+            date.getUTCHours() +
+            date.getUTCMinutes() / 60
+        ) / 24;
+
+    if (month <= 2) {
+
+        year--;
+
+        month += 12;
+
+    }
+
+    const A =
+        Math.floor(year / 100);
+
+    const B =
+        2 -
+        A +
+        Math.floor(A / 4);
+
+    return (
+        Math.floor(
+            365.25 *
+            (year + 4716)
+        ) +
+
+        Math.floor(
+            30.6001 *
+            (month + 1)
+        ) +
+
+        day +
+        B -
+        1524.5
+    );
+
+}
+
+
+/* ==========================================================
+   IDADE DA LUA
+========================================================== */
+
+function moonAge(date) {
+
+    const knownNewMoon =
+        Date.UTC(
+            2000,
+            0,
+            6,
+            18,
+            14
+        );
+
+    const days =
+        (
+            date.getTime() -
+            knownNewMoon
+        ) / 86400000;
+
+    const cycle =
+        29.530588853;
+
+    return (
+        (
+            days % cycle
+        ) + cycle
+    ) % cycle;
+
+}
+
+
+/* ==========================================================
+   FASE LUNAR
+========================================================== */
+
+function moonPhase(date) {
+
+    const age =
+        moonAge(date);
+
+    if (age < 1.85) {
+
+        return {
+            name: "Lua Nova",
+            symbol: "●"
+        };
+
+    }
+
+    if (age < 7.38) {
+
+        return {
+            name: "Lua Crescente",
+            symbol: "◐"
+        };
+
+    }
+
+    if (age < 9.23) {
+
+        return {
+            name: "Quarto Crescente",
+            symbol: "◑"
+        };
+
+    }
+
+    if (age < 14.77) {
+
+        return {
+            name: "Lua Crescente",
+            symbol: "◑"
+        };
+
+    }
+
+    if (age < 16.61) {
+
+        return {
+            name: "Lua Cheia",
+            symbol: "●"
+        };
+
+    }
+
+    if (age < 22.15) {
+
+        return {
+            name: "Lua Minguante",
+            symbol: "◒"
+        };
+
+    }
+
+    if (age < 23.99) {
+
+        return {
+            name: "Quarto Minguante",
+            symbol: "◓"
+        };
+
+    }
+
+    return {
+        name: "Lua Minguante",
+        symbol: "◓"
+    };
+
+}
+
+
+/* ==========================================================
+   LONGITUDE DA LUA
+========================================================== */
+
+function moonLongitude(date) {
+
+    const jd =
+        julianDay(date);
+
+    const T =
+        (jd - 2451545) /
+        36525;
+
+    const L =
+        218.3164477 +
+        481267.88123421 * T;
+
+    const M =
+        134.9633964 +
+        477198.8675055 * T;
+
+    const Ms =
+        357.5291092 +
+        35999.0502909 * T;
+
+    const D =
+        297.8501921 +
+        445267.1114034 * T;
+
+    const rad =
+        Math.PI / 180;
+
+    let longitude =
+        L +
+
+        6.289 *
+        Math.sin(M * rad) +
+
+        1.274 *
+        Math.sin(
+            (2 * D - M) * rad
+        ) +
+
+        0.658 *
+        Math.sin(
+            2 * D * rad
+        ) +
+
+        0.214 *
+        Math.sin(
+            2 * M * rad
+        ) -
+
+        0.186 *
+        Math.sin(
+            Ms * rad
+        );
+
+    return (
+        (
+            longitude % 360
+        ) + 360
+    ) % 360;
+
+}
+
+
+/* ==========================================================
+   SIGNO LUNAR
+========================================================== */
+
+function lunarSign(longitude) {
+
+    const signs = [
+
+        "Áries",
+        "Touro",
+        "Gêmeos",
+        "Câncer",
+        "Leão",
+        "Virgem",
+        "Libra",
+        "Escorpião",
+        "Sagitário",
+        "Capricórnio",
+        "Aquário",
+        "Peixes"
+
+    ];
+
+    return signs[
+        Math.floor(
+            longitude / 30
+        )
+    ];
+
+}
+
+
+/* ==========================================================
+   CLASSIFICAÇÃO
+========================================================== */
+
+function biodynamicCategory(sign) {
+
+    const categories = {
+
+        "Touro": [
+            "root",
+            "Raiz",
+            "🌱"
+        ],
+
+        "Virgem": [
+            "root",
+            "Raiz",
+            "🌱"
+        ],
+
+        "Capricórnio": [
+            "root",
+            "Raiz",
+            "🌱"
+        ],
+
+
+        "Câncer": [
+            "leaf",
+            "Folha",
+            "🍃"
+        ],
+
+        "Escorpião": [
+            "leaf",
+            "Folha",
+            "🍃"
+        ],
+
+        "Peixes": [
+            "leaf",
+            "Folha",
+            "🍃"
+        ],
+
+
+        "Gêmeos": [
+            "flower",
+            "Flor",
+            "🌸"
+        ],
+
+        "Libra": [
+            "flower",
+            "Flor",
+            "🌸"
+        ],
+
+        "Aquário": [
+            "flower",
+            "Flor",
+            "🌸"
+        ],
+
+
+        "Áries": [
+            "fruit",
+            "Fruto / Semente",
+            "🍎"
+        ],
+
+        "Leão": [
+            "fruit",
+            "Fruto / Semente",
+            "🍎"
+        ],
+
+        "Sagitário": [
+            "fruit",
+            "Fruto / Semente",
+            "🍎"
+        ]
+
+    };
+
+    return categories[sign];
+
+}
+
+
+/* ==========================================================
+   DADOS DO DIA
+========================================================== */
+
+function getDayData(
+    year,
+    month,
+    day
+) {
+
+    const date =
+        new Date(
+            Date.UTC(
+                year,
+                month,
+                day,
+                12
+            )
+        );
+
+    const phase =
+        moonPhase(date);
+
+    const longitude =
+        moonLongitude(date);
+
+    const sign =
+        lunarSign(longitude);
+
+    const category =
+        biodynamicCategory(sign);
+
+    return {
+        phase,
+        sign,
+        category
+    };
+
+}
+
+
+/* ==========================================================
+   RENDERIZAR
+========================================================== */
+
+function renderCalendar() {
+
+    const year =
+        Number(
+            yearSelect.value
+        );
+
+    const month =
+        Number(
+            monthSelect.value
+        );
+
+    const firstDay =
+        new Date(
+            year,
+            month,
+            1
+        );
+
+    const lastDay =
+        new Date(
+            year,
+            month + 1,
+            0
+        );
+
+    const totalDays =
+        lastDay.getDate();
+
+    const firstWeekday =
+        firstDay.getDay();
+
+
+    monthTitle.textContent =
+        `${months[month]} de ${year}`;
+
+    daysCount.textContent =
+        `${totalDays} dias`;
+
+
+    calendar.innerHTML = "";
+
+
+    weekdays.forEach(
+        weekday => {
+
+            const element =
+                document.createElement(
+                    "div"
+                );
+
+            element.className =
+                "weekday";
+
+            element.textContent =
+                weekday;
+
+            calendar.appendChild(
+                element
+            );
+
+        }
+    );
+
+
+    for (
+        let i = 0;
+        i < firstWeekday;
+        i++
+    ) {
+
+        const empty =
+            document.createElement(
+                "div"
+            );
+
+        empty.className =
+            "day empty";
+
+        calendar.appendChild(
+            empty
+        );
+
+    }
+
+
+    for (
+        let day = 1;
+        day <= totalDays;
+        day++
+    ) {
+
+        const data =
+            getDayData(
+                year,
+                month,
+                day
+            );
+
+        const element =
+            document.createElement(
+                "div"
+            );
+
+        element.className =
+            "day";
+
+
+        const current =
+            new Date(
+                year,
+                month,
+                day
+            );
+
+
+        if (
+            current.getDay() === 0
+        ) {
+
+            element.classList.add(
+                "sunday"
+            );
+
+        }
+
+
+        const today =
+            new Date();
+
+        if (
+            today.getFullYear() === year &&
+            today.getMonth() === month &&
+            today.getDate() === day
+        ) {
+
+            element.classList.add(
+                "today"
+            );
+
+        }
+
+
+        const category =
+            data.category;
+
+
+        element.innerHTML = `
+
+            <div class="day-header">
+
+                <span class="day-number">
+                    ${day}
+                </span>
+
+                <span class="lunar-symbol">
+                    ${data.phase.symbol}
+                </span>
+
+            </div>
+
+            <div class="phase">
+                ${data.phase.name}
+            </div>
+
+            <div class="category ${category[0]}">
+                ${category[2]}
+                ${category[1]}
+            </div>
+
+            <div class="description">
+                ${getDescription(category[0])}
+            </div>
+
+            <div class="moon-info">
+                🌙 ${data.sign}
+            </div>
+
+            ${dailyNotes[makeDateKey(year, month, day)]
+                ? '<span class="note-indicator">📝 Anotação</span>'
+                : ''}
+
+        `;
+
+        const dateKey = makeDateKey(year, month, day);
+        element.dataset.date = dateKey;
+        element.setAttribute("role", "button");
+        element.setAttribute("tabindex", "0");
+        element.setAttribute(
+            "aria-label",
+            `Selecionar ${day}/${month + 1}/${year}` +
+            (dailyNotes[dateKey] ? ", possui anotação" : "")
+        );
+
+        element.addEventListener("click", function() {
+            selectCalendarDay(dateKey);
+        });
+
+        element.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                selectCalendarDay(dateKey);
+            }
+        });
+
+
+        element.title =
+            `${day}/${month + 1}/${year}
+Fase: ${data.phase.name}
+Lua: ${data.sign}
+Categoria: ${category[1]}`;
+
+
+        calendar.appendChild(
+            element
+        );
+
+    }
+
+    if (selectedDateKey) {
+        const [selectedYear, selectedMonth] = selectedDateKey
+            .split("-")
+            .map(Number);
+
+        if (
+            selectedYear === year &&
+            selectedMonth - 1 === month
+        ) {
+            const selectedCell = document.querySelector(
+                `.day[data-date="${selectedDateKey}"]`
+            );
+
+            if (selectedCell) {
+                selectedCell.classList.add("selected");
+            }
+        }
+    }
+
+}
+
+
+/* ==========================================================
+   DESCRIÇÕES
+========================================================== */
+
+function getDescription(type) {
+
+    if (type === "root") {
+
+        return "Período associado às raízes.";
+
+    }
+
+    if (type === "leaf") {
+
+        return "Período associado às folhas.";
+
+    }
+
+    if (type === "flower") {
+
+        return "Período associado às flores.";
+
+    }
+
+    return "Período associado a frutos e sementes.";
+
+}
+
+
+/* ==========================================================
+   SALVAR E APAGAR ANOTAÇÕES
+========================================================== */
+
+saveNoteButton.addEventListener("click", function() {
+    if (!selectedDateKey) {
+        noteStatus.textContent = "Selecione um dia no calendário.";
+        return;
+    }
+
+    const noteText = dailyNote.value.trim();
+
+    if (noteText) {
+        dailyNotes[selectedDateKey] = noteText;
+    } else {
+        delete dailyNotes[selectedDateKey];
+    }
+
+    if (saveDailyNotesToStorage()) {
+        noteStatus.textContent = noteText
+            ? "Anotação salva com sucesso neste navegador."
+            : "Anotação vazia: não há conteúdo para salvar.";
+        renderCalendar();
+        selectCalendarDay(selectedDateKey);
+    }
+});
+
+deleteNoteButton.addEventListener("click", function() {
+    if (!selectedDateKey) {
+        return;
+    }
+
+    if (!dailyNotes[selectedDateKey]) {
+        noteStatus.textContent = "Não existe anotação para apagar neste dia.";
+        return;
+    }
+
+    if (confirm(`Deseja apagar a anotação de ${formatDateKey(selectedDateKey)}?`)) {
+        delete dailyNotes[selectedDateKey];
+
+        if (saveDailyNotesToStorage()) {
+            dailyNote.value = "";
+            noteStatus.textContent = "Anotação apagada.";
+            renderCalendar();
+            selectCalendarDay(selectedDateKey);
+        }
+    }
+});
+
+
+/* ==========================================================
+   EVENTOS
+========================================================== */
+
+yearSelect.addEventListener(
+    "change",
+    renderCalendar
+);
+
+monthSelect.addEventListener(
+    "change",
+    renderCalendar
+);
+
+
+todayButton.addEventListener(
+    "click",
+    function() {
+
+        const today =
+            new Date();
+
+        const year =
+            today.getFullYear();
+
+        if (
+            year < 2026 ||
+            year > 2030
+        ) {
+
+            alert(
+                "O calendário disponível é de 2026 a 2030."
+            );
+
+            return;
+        }
+
+        yearSelect.value =
+            year;
+
+        monthSelect.value =
+            today.getMonth();
+
+        renderCalendar();
+
+    }
+);
+
+
+/* ==========================================================
+   INICIALIZAÇÃO
+========================================================== */
+
+(function initialize() {
+
+    const today =
+        new Date();
+
+    if (
+        today.getFullYear() >= 2026 &&
+        today.getFullYear() <= 2030
+    ) {
+
+        yearSelect.value =
+            today.getFullYear();
+
+        monthSelect.value =
+            today.getMonth();
+
+    }
+
+    /*
+       Se não houver sessão,
+       a tela de login continua visível.
+    */
+
+})();
+
+
+/* ==========================================================
+   RECOMENDAÇÕES AGRÍCOLAS POR DATA E REGIÃO
+   Regras sazonais gerais; não substituem previsão meteorológica
+   nem orientação agronômica local.
+========================================================== */
+
+const regionSelect = document.getElementById("regionSelect");
+const recommendationDate = document.getElementById("recommendationDate");
+const recommendationHeading = document.getElementById("recommendationHeading");
+const recommendationResults = document.getElementById("recommendationResults");
+
+const regionalGuidance = {
+    "Norte": {
+        wet: [11, 12, 1, 2, 3, 4, 5],
+        plant: {
+            wet: "Com umidade adequada, considerar mandioca, milho, feijão-caupi, abóbora e espécies frutíferas adaptadas à localidade. Priorizar mudas sadias e cultivares recomendadas para o município.",
+            dry: "Em áreas com estação menos chuvosa, planejar plantios irrigados de ciclo curto e espécies adaptadas ao calor. Evitar semeadura sem garantia de água para o estabelecimento."
+        },
+        manage: {
+            wet: "Manter drenagem, cobertura do solo e controle preventivo de plantas espontâneas. Monitorar fungos e bactérias favorecidos por alta umidade.",
+            dry: "Conservar água com cobertura morta, irrigar preferencialmente no início da manhã e proteger mudas recém-transplantadas."
+        },
+        prune: "Realizar poda de formação e retirada de ramos secos ou doentes em tempo firme. Evitar podas intensas em períodos muito úmidos e desinfetar ferramentas entre plantas."
+    },
+    "Nordeste": {
+        wet: [1, 2, 3, 4, 5, 6],
+        plant: {
+            wet: "Conforme o regime de chuvas local, avaliar milho, feijão-caupi, mandioca e abóbora. No litoral e em áreas úmidas, consultar o calendário estadual de cultivo para hortaliças e frutíferas.",
+            dry: "Priorizar culturas resistentes à seca e plantios escalonados; considerar sorgo, milheto e espécies nativas/adaptadas. Plantar somente com umidade suficiente ou irrigação disponível."
+        },
+        manage: {
+            wet: "Em áreas sujeitas a chuvas fortes, fazer curvas de nível, cobertura do solo e manutenção de canais de drenagem. Observar erosão e encharcamento.",
+            dry: "Adotar cobertura morta, captação e uso eficiente da água, sombreamento temporário de mudas e irrigação localizada quando possível."
+        },
+        prune: "Em frutíferas, retirar ramos secos, doentes e mal posicionados. Programar podas de produção após a colheita e conforme a espécie, evitando estresse hídrico severo."
+    },
+    "Centro-Oeste": {
+        wet: [10, 11, 12, 1, 2, 3, 4],
+        plant: {
+            wet: "Com o início regular das chuvas, avaliar soja, milho, feijão, hortaliças e espécies de cobertura, respeitando o zoneamento agrícola e a janela de semeadura do município.",
+            dry: "Planejar culturas de segunda safra apenas onde a janela e a disponibilidade hídrica permitirem. Para hortas, preferir espécies adaptadas e organizar irrigação."
+        },
+        manage: {
+            wet: "Monitorar compactação, erosão, plantas daninhas e doenças favorecidas pela umidade. Manter palhada e rotação de culturas.",
+            dry: "Preservar palhada, reduzir revolvimento do solo e monitorar a umidade antes de irrigar. Evitar preparo do solo excessivamente seco."
+        },
+        prune: "Fazer podas sanitárias e de formação em frutíferas conforme a espécie. Preferir períodos secos e ferramentas limpas; não realizar poda severa em plantas sob estresse."
+    },
+    "Sudeste": {
+        wet: [10, 11, 12, 1, 2, 3],
+        plant: {
+            wet: "Com chuvas regulares, considerar milho, feijão, abóbora, hortaliças de verão e adubos verdes. Ajustar espécies à altitude e ao microclima.",
+            dry: "Em períodos frios ou secos, considerar hortaliças de clima ameno e cultivos irrigados, como folhas e raízes, respeitando as temperaturas locais."
+        },
+        manage: {
+            wet: "Manter drenagem, cobertura vegetal e monitoramento de pragas e doenças. Em encostas, proteger o solo contra enxurradas.",
+            dry: "Reforçar cobertura do solo, irrigar conforme a necessidade real e proteger mudas de geadas em áreas de maior altitude."
+        },
+        prune: "Para frutíferas e ornamentais, seguir a época específica de cada espécie. Fazer limpeza de ramos danificados e evitar podas fortes durante brotação ou floração, salvo recomendação técnica."
+    },
+    "Sul": {
+        wet: [9, 10, 11, 12, 1, 2, 3],
+        plant: {
+            wet: "Na primavera e no verão, avaliar milho, feijão, abóbora, hortaliças de verão e adubos verdes. No outono/inverno, considerar aveia, azevém, ervilhaca e hortaliças de clima frio, conforme o calendário local.",
+            dry: "Em meses frios, priorizar espécies de inverno adaptadas à região e proteger culturas sensíveis a geadas. Em períodos secos, só semear com umidade adequada."
+        },
+        manage: {
+            wet: "Monitorar excesso de chuva, drenagem, doenças foliares e erosão. Manter cobertura do solo e evitar tráfego de máquinas em solo encharcado.",
+            dry: "Observar risco de geada e estiagem, manter cobertura morta e ajustar irrigação. Proteger mudas jovens e canteiros expostos."
+        },
+        prune: "Em frutíferas de clima temperado, a poda de inverno pode ser indicada para algumas espécies, mas a época varia. Evitar poda em dias de geada, chuva ou quando a espécie estiver em brotação ativa."
+    }
+};
+
+function getRecommendationDate() {
+    if (selectedDateKey) {
+        const [y, m, d] = selectedDateKey.split("-").map(Number);
+        return new Date(y, m - 1, d, 12);
+    }
+    return new Date();
+}
+
+function makeRecommendationCard(title, content) {
+    const card = document.createElement("article");
+    card.className = "recommendation-card";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+    card.append(heading, paragraph);
+    return card;
+}
+
+function renderRecommendations() {
+    const date = getRecommendationDate();
+    const region = regionSelect.value;
+    const data = regionalGuidance[region];
+    const month = date.getMonth() + 1;
+    const isRainySeason = data.wet.includes(month);
+    const seasonLabel = isRainySeason
+        ? "período geralmente mais chuvoso"
+        : "período geralmente mais seco ou frio";
+    const dateText = date.toLocaleDateString("pt-BR", {
+        weekday: "long", day: "2-digit", month: "long", year: "numeric"
+    });
+    const moon = getDayData(date.getFullYear(), date.getMonth(), date.getDate());
+
+    recommendationDate.value = date.toLocaleDateString("pt-BR");
+    recommendationHeading.textContent =
+        `${dateText.charAt(0).toUpperCase()}${dateText.slice(1)} — ${region} do Brasil (${seasonLabel}).`;
+
+    recommendationResults.replaceChildren();
+    recommendationResults.append(
+        makeRecommendationCard("🌱 Plantio", data.plant[isRainySeason ? "wet" : "dry"]),
+        makeRecommendationCard("✂️ Poda", data.prune),
+        makeRecommendationCard("💧 Manejo do solo e da água", data.manage[isRainySeason ? "wet" : "dry"])
+    );
+
+    const biodynamic = document.createElement("div");
+    biodynamic.className = "recommendation-note";
+    biodynamic.textContent =
+        `Referência biodinâmica exibida no calendário: ${moon.phase.name}, signo lunar ${moon.sign}, categoria ${moon.category[1]}. ` +
+        `Use essa classificação apenas como referência tradicional complementar: ela não substitui critérios agronômicos, ` +
+        `zoneamento agrícola, análise do solo ou condições meteorológicas.`;
+    recommendationResults.appendChild(biodynamic);
+}
+
+regionSelect.addEventListener("change", renderRecommendations);
+
+
+</script>
+
+</body>
+</html>
